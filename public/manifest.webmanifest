@@ -1,12 +1,14 @@
 {
-  "name": "Alfandhy",
+  "name": "Alfandhy — Creative Enthusiast × Tech Creative",
   "short_name": "Alfandhy",
+  "description": "Think. Design. Innovate. — Where creativity meets technology.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F4F1EA",
-  "theme_color": "#F4F1EA",
+  "background_color": "#101318",
+  "theme_color": "#101318",
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
-    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }

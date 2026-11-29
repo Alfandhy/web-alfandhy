@@ -5,20 +5,13 @@ export type Lang = 'id' | 'en';
 export const DICT = {
   id: {
     meta: {
-      homeTitle: 'Alfandhy — Guru, Desainer & Pengembang Game di Polewali Mandar',
+      homeTitle: 'Alfandhy — Creative Enthusiast × Tech Creative',
       description:
-        'Alfandhy, S.T. — guru SMK, desainer grafis, dan pengembang game dari Polewali Mandar, Sulawesi Barat. Pembuat Sandeq Rush dan pendiri SMEGTA MEDIA.',
+        'Alfandhy, S.T. — Creative Enthusiast × Tech Creative dari Polewali Mandar, Sulawesi Barat. Desain grafis, AI, teknologi kreatif, dan game. Guru SMK, pembuat Sandeq Rush, pendiri SMEGTA MEDIA.',
       aboutTitle: 'Tentang Alfandhy',
       aboutDesc:
         'Profil Alfandhy, S.T.: guru di SMK Negeri Tapango, pendiri SMEGTA MEDIA, desainer grafis, dan pengembang game Sandeq Rush dari Polewali Mandar.',
     },
-    nav: [
-      { label: 'Karya', href: '/#karya' },
-      { label: 'Game', href: '/game/' },
-      { label: 'Ebook', href: '/ebook/' },
-      { label: 'Tentang', href: '/about/' },
-      { label: 'Kontak', href: '#kontak' },
-    ],
     hero: {
       eyebrow: 'Polewali Mandar, Sulawesi Barat',
       headline: 'Halo, saya Alfandhy. Saya mengajar, mendesain, dan membuat game.',
@@ -122,19 +115,13 @@ export const DICT = {
   },
   en: {
     meta: {
-      homeTitle: 'Alfandhy — Teacher, Designer & Game Developer in Polewali Mandar',
+      homeTitle: 'Alfandhy — Creative Enthusiast × Tech Creative',
       description:
-        'Alfandhy, S.T. — vocational school teacher, graphic designer, and game developer from Polewali Mandar, West Sulawesi, Indonesia. Maker of Sandeq Rush.',
+        'Alfandhy, S.T. — Creative Enthusiast × Tech Creative from Polewali Mandar, Indonesia, exploring graphic design, AI, creative technology, and games. Teacher and maker of Sandeq Rush.',
       aboutTitle: 'About Alfandhy',
       aboutDesc:
         'About Alfandhy, S.T.: teacher at SMK Negeri Tapango, founder of SMEGTA MEDIA, graphic designer, and developer of the game Sandeq Rush.',
     },
-    nav: [
-      { label: 'Work', href: '/en/#karya' },
-      { label: 'Games', href: '/en/game/' },
-      { label: 'About', href: '/en/about/' },
-      { label: 'Contact', href: '#kontak' },
-    ],
     hero: {
       eyebrow: 'Polewali Mandar, West Sulawesi',
       headline: "Hi, I'm Alfandhy. I teach, design, and make games.",

@@ -1,0 +1,239 @@
+---
+// About (used by /about and /en/about).
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../PageHero.astro';
+import SectionLabel from '../SectionLabel.astro';
+import { SITE, CONTACT, personLd } from '../../data/site';
+import { DICT, type Lang } from '../../data/i18n';
+import imgAlfandhy from '../../assets/images/alfandhy.png';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isEn = lang === 'en';
+const prefix = isEn ? '/en' : '';
+const t = DICT[lang].about;
+
+const C = {
+  id: {
+    lead: 'Creative Enthusiast × Tech Creative. Saya guru, desainer grafis, dan pengembang game dari Polewali Mandar, Sulawesi Barat — yang senang berada di persimpangan antara kreativitas dan teknologi.',
+    whoTitle: 'Siapa saya',
+    philosophyTitle: 'Filosofi kreatif',
+    philosophy:
+      'Kreativitas adalah cara berpikir, teknologi adalah alatnya, dan inovasi adalah hasilnya. Saya percaya ide yang baik harus dibangun sampai benar-benar bisa dipakai dan memberi manfaat bagi orang lain.',
+    designTitle: 'Desain',
+    design:
+      'Saya tertarik pada komunikasi visual: bagaimana bentuk, warna, huruf, dan gerak menyampaikan pesan. Minat ini saya salurkan lewat desain grafis, desain apparel, pola, motion loop, dan media ajar untuk kelas DKV.',
+    techTitle: 'Teknologi',
+    tech:
+      'Latar belakang informatika membuat saya nyaman membangun sesuatu: game dengan Godot, website ini, sampai alur kerja kreatif berbasis AI. Bagi saya teknologi bukan tujuan, melainkan alat untuk mewujudkan ide lebih cepat dan lebih baik.',
+    journeyTitle: 'Perjalanan',
+    journey: [
+      { k: 'Informatika', v: 'S1 Informatika (S.T.) — fondasi teknis untuk membangun perangkat lunak dan sistem.' },
+      { k: 'Guru profesional', v: 'Pendidikan Profesi Guru (PPG), lalu mengajar di SMK Negeri Tapango.' },
+      { k: 'Kelas DKV & Informatika', v: 'Mengajar Desain Komunikasi Visual, Desain Brief, Mikroprosesor, dan Informatika.' },
+      { k: 'SMEGTA MEDIA', v: 'Mendirikan wadah ekstrakurikuler siswa untuk memproduksi motion loop dan aset visual Adobe Stock.' },
+      { k: 'Sandeq Rush', v: 'Membangun game balap perahu Sandeq khas Mandar untuk Android dengan Godot dan aset berbantuan AI.' },
+      { k: 'Produk & publikasi', v: 'Merilis desain di Behance, produk digital di Etsy dan Gumroad, dan ebook gratis untuk siswa.' },
+    ],
+    directionTitle: 'Arah ke depan',
+    direction: [
+      'Merilis Sandeq Rush di Google Play.',
+      'Mendalami pipeline aset game dan motion berbantuan AI.',
+      'Mengembangkan produk digital dan media ajar gratis.',
+      'Terus mengajarkan alur kerja kreatif yang nyata kepada siswa.',
+    ],
+  },
+  en: {
+    lead: "Creative Enthusiast × Tech Creative. I'm a teacher, graphic designer, and game developer from Polewali Mandar, West Sulawesi — most at home where creativity and technology meet.",
+    whoTitle: 'Who I am',
+    philosophyTitle: 'Creative philosophy',
+    philosophy:
+      'Creativity is the mindset, technology is the tool, and innovation is the result. I believe a good idea should be built until it is genuinely usable and useful to other people.',
+    designTitle: 'Design',
+    design:
+      'I am drawn to visual communication: how form, colour, type, and motion carry a message. That interest shows up in graphic design, apparel, patterns, motion loops, and the learning materials I make for design classes.',
+    techTitle: 'Technology',
+    tech:
+      'A background in informatics makes me comfortable building things: games in Godot, this website, and AI-assisted creative workflows. Technology is not the goal for me; it is a tool to turn ideas into something real, faster and better.',
+    journeyTitle: 'Journey',
+    journey: [
+      { k: 'Informatics', v: 'Bachelor of Informatics (S.T.) — a technical foundation for building software and systems.' },
+      { k: 'Professional teacher', v: 'Completed the national teacher programme (PPG), then began teaching at SMK Negeri Tapango.' },
+      { k: 'Design & computing classes', v: 'Teaching visual communication design, design briefs, microprocessors, and computing.' },
+      { k: 'SMEGTA MEDIA', v: 'Founded a student extracurricular group producing motion loops and visual assets for Adobe Stock.' },
+      { k: 'Sandeq Rush', v: 'Building an Android racing game about the Mandar Sandeq sailboat in Godot, with AI-assisted assets.' },
+      { k: 'Products & publishing', v: 'Publishing design on Behance, digital products on Etsy and Gumroad, and free ebooks for students.' },
+    ],
+    directionTitle: 'Direction',
+    direction: [
+      'Release Sandeq Rush on Google Play.',
+      'Go deeper into AI-assisted pipelines for game assets and motion.',
+      'Grow digital products and free learning materials.',
+      'Keep teaching students real creative workflows.',
+    ],
+  },
+}[lang];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: `${SITE.url}${prefix}/about/`,
+  inLanguage: lang,
+  mainEntity: personLd(lang),
+};
+---
+
+<BaseLayout lang={lang} title={DICT[lang].meta.aboutTitle} description={DICT[lang].meta.aboutDesc} type="profile" {jsonLd}>
+  <PageHero index="05" label="About" title="Alfandhy, S.T. <span class='x'>—</span> creative mind, technical hands." lead={C.lead} />
+
+  <!-- Portrait + story -->
+  <section class="py-20 sm:py-28" aria-labelledby="who">
+    <div class="wrap grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
+      <div class="relative max-w-[360px] md:col-span-5 md:max-w-none lg:col-span-4">
+        <div class="md:sticky md:top-28">
+          <Image
+            src={imgAlfandhy}
+            alt={DICT[lang].hero.altPhoto}
+            widths={[360, 560, 832]}
+            sizes="(min-width: 768px) 34vw, 360px"
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-[4/5] w-full rounded-sm object-cover grayscale-[20%]"
+          />
+          <span class="absolute -top-2 -left-2 size-6 border-t border-l border-accent" aria-hidden="true"></span>
+          <dl class="mt-5 grid grid-cols-2 gap-4 border-t border-rule pt-5">
+            <div><dt class="label">Base</dt><dd class="mt-1 text-sm text-ink-2">Polewali Mandar</dd></div>
+            <div><dt class="label">Focus</dt><dd class="mt-1 text-sm text-ink-2">Design × AI × Games</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 md:col-start-6 lg:col-span-7 lg:col-start-6">
+        <SectionLabel num="01" title={C.whoTitle} />
+        <h2 id="who" class="sr-only">{C.whoTitle}</h2>
+        <p class="h3 max-w-[30ch] text-[clamp(1.375rem,2.4vw,1.875rem)] leading-snug">{t.lead}</p>
+        <div class="prose-site mt-8 max-w-[62ch] text-ink-2">
+          {t.body.map((p) => <p>{p}</p>)}
+        </div>
+
+        <div class="mt-16">
+          <SectionLabel num="02" title={C.philosophyTitle} />
+          <blockquote class="font-head text-[clamp(1.25rem,2.2vw,1.75rem)] leading-snug tracking-[-0.01em]">
+            “Creativity is the mindset. Technology is the tool. <span class="text-accent">Innovation is the result.</span>”
+          </blockquote>
+          <p class="mt-5 max-w-[62ch] text-ink-2">{C.philosophy}</p>
+        </div>
+
+        <div class="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="card p-6">
+            <p class="label"><span class="text-accent">C</span> — {C.designTitle}</p>
+            <p class="mt-4 text-[0.9375rem] text-ink-2">{C.design}</p>
+          </div>
+          <div class="card p-6">
+            <p class="label"><span class="text-accent">X</span> — {C.techTitle}</p>
+            <p class="mt-4 text-[0.9375rem] text-ink-2">{C.tech}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journey -->
+  <section class="border-y border-rule bg-paper-2 py-20 sm:py-28" aria-labelledby="journey">
+    <div class="wrap">
+      <SectionLabel num="03" title={C.journeyTitle} as="p" />
+      <h2 id="journey" class="h2 mb-12 max-w-[20ch]">{isEn ? 'From informatics to the classroom to the studio.' : 'Dari informatika, ke kelas, ke studio.'}</h2>
+      <ol class="r grid grid-cols-1 gap-px overflow-hidden rounded-sm border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
+        {
+          C.journey.map((j, i) => (
+            <li class="bg-paper-2 p-6 transition-colors hover:bg-paper-3 sm:p-8">
+              <span class="font-mono text-xs text-accent">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="h3 mt-4">{j.k}</h3>
+              <p class="mt-2 text-[0.9375rem] text-ink-2">{j.v}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Roles / education / skills -->
+  <section class="py-20 sm:py-28">
+    <div class="wrap grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-6">
+        <SectionLabel num="04" title={t.rolesTitle} />
+        <ul class="border-t border-rule">
+          {
+            t.roles.map((r) => (
+              <li id={'id' in r ? r.id : undefined} class="grid grid-cols-1 gap-1 border-b border-rule py-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                <span class="label pt-1">{r.title}</span>
+                <span>
+                  <span class="block font-head font-semibold">{r.org}</span>
+                  <span class="block text-[0.9375rem] text-ink-2">{r.text}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mt-14">
+          <SectionLabel num="05" title={t.eduTitle} />
+          <ul class="border-t border-rule">
+            {
+              t.edu.map((e) => (
+                <li class="border-b border-rule py-5">
+                  <span class="block font-head font-semibold">{e.title}</span>
+                  <span class="block text-[0.9375rem] text-ink-2">{e.text}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 lg:col-start-8">
+        <SectionLabel num="06" title={t.skillsTitle} />
+        <div class="space-y-8">
+          {
+            t.skills.map((g) => (
+              <div>
+                <p class="label mb-3">{g.group}</p>
+                <ul class="flex flex-wrap gap-2">
+                  {g.items.map((s) => (
+                    <li class="rounded-sm border border-rule-2 px-3 py-1.5 text-sm text-ink-2">{s}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="mt-14">
+          <SectionLabel num="07" title={C.directionTitle} />
+          <ul class="space-y-3">
+            {
+              C.direction.map((d) => (
+                <li class="flex gap-3">
+                  <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
+                  <span>{d}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="card mt-14 p-6">
+          <p class="text-ink-2">{t.cta}</p>
+          <a href={`mailto:${CONTACT.email}`} class="link mt-2 inline-block font-head text-[1.25rem] font-medium">{CONTACT.email}</a>
+          <div class="mt-5">
+            <a href={`${prefix}/contact/`} class="btn btn-primary btn-sm">Let's connect <span class="btn-arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

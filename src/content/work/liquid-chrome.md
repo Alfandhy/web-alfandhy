@@ -1,6 +1,7 @@
 ---
 title: Liquid Chrome
-category: design
+category: graphic-design
+kind: work
 date: 2026-11-01
 tools: [Adobe Photoshop, Adobe Illustrator]
 featured: true
@@ -12,4 +13,6 @@ tags: [Apparel, Streetwear, '2026']
 summary: Koleksi 10 desain kaos streetwear gothic bergaya logam cair, siap cetak DTF.
 summaryEn: A collection of 10 gothic streetwear t-shirt designs in a liquid-metal style, ready for DTF printing.
 placeholder: ink
+links:
+  - { label: 'Gumroad', href: 'https://pngasset.gumroad.com/l/liquid-chrome' }
 ---

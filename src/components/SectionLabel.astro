@@ -1,16 +1,20 @@
 ---
-// Pembuka section: judul kecil + garis 1px di atas. Slot kanan opsional.
-// `num` dipertahankan agar halaman lama tetap kompatibel, tapi tidak ditampilkan.
+// Section opener: mono index + label on a 1px rule. Optional right-hand slot.
 interface Props {
   num?: string;
   title: string;
   class?: string;
+  /** Render as h2 (default) or a plain paragraph when the section already has a heading. */
+  as?: 'h2' | 'p';
 }
 
-const { title, class: className = '' } = Astro.props;
+const { num, title, class: className = '', as: Tag = 'h2' } = Astro.props;
 ---
 
 <div class:list={['mb-8 flex items-baseline justify-between gap-4 border-t border-rule pt-4 sm:mb-12', className]}>
-  <h2 class="label">{title}</h2>
+  <Tag class="label flex items-baseline gap-3">
+    {num && <span class="text-accent">{num}</span>}
+    <span>{title}</span>
+  </Tag>
   <slot />
 </div>

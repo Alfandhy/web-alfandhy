@@ -1,0 +1,212 @@
+---
+// Projects (used by /projects and /en/projects).
+import { getCollection, getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../PageHero.astro';
+import ProjectCard from '../ProjectCard.astro';
+import SectionLabel from '../SectionLabel.astro';
+import { SITE } from '../../data/site';
+import { categoryLabel } from '../../data/catalog';
+import type { Lang } from '../../data/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isEn = lang === 'en';
+const prefix = isEn ? '/en' : '';
+
+const sandeq = await getEntry('work', 'sandeq-rush');
+const others = (await getCollection('work', ({ data, id }) => data.kind === 'project' && id !== 'sandeq-rush')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+const ebooks = (await getCollection('ebook')).sort((a, b) => a.data.order - b.data.order);
+
+const C = {
+  id: {
+    title: 'Projects',
+    lead: 'Proyek digital yang saya bangun dari ide sampai rilis: game, motion graphics, media ajar, dan eksperimen teknologi kreatif.',
+    featured: 'Proyek unggulan',
+    sandeqText:
+      'Game balap perahu layar Sandeq tradisional Mandar untuk Android. Pemain mengendalikan layar dan keseimbangan awak melawan angin Selat Makassar di lima etape, dari Teluk Polewali sampai Pantai Losari.',
+    status: 'Persiapan rilis di Google Play',
+    open: 'Buka halaman game',
+    labTitle: 'Game lab',
+    lab: [
+      { t: 'Sandeq Rush', s: 'Rilis 2026', v: 'Game balap perahu Sandeq untuk Android.', href: '/game/sandeq-rush/', live: true },
+      { t: 'Project Mandar II', s: 'Coming soon', v: 'Petualangan naratif dengan latar sejarah maritim Sulawesi Barat.', href: '/game/coming-soon-1/' },
+      { t: 'Eduplay Arcade', s: 'Coming soon', v: 'Mini game edukatif tentang logika desain, warna, dan multimedia.', href: '/game/coming-soon-2/' },
+    ],
+    otherTitle: 'Motion, edukasi & teknologi kreatif',
+    ebook: 'Ebook gratis',
+    download: 'Lihat ebook',
+  },
+  en: {
+    title: 'Projects',
+    lead: 'Digital projects I take from idea to release: games, motion graphics, learning materials, and creative technology experiments.',
+    featured: 'Featured project',
+    sandeqText:
+      'An Android racing game about the Sandeq, the traditional Mandar sailboat. Players trim the sail and balance the crew against the winds of the Makassar Strait across five stages, from Polewali Bay to Losari Beach.',
+    status: 'Preparing for Google Play release',
+    open: 'Open game page',
+    labTitle: 'Game lab',
+    lab: [
+      { t: 'Sandeq Rush', s: 'Release 2026', v: 'Sandeq sailboat racing game for Android.', href: '/game/sandeq-rush/', live: true },
+      { t: 'Project Mandar II', s: 'Coming soon', v: 'A narrative adventure set in West Sulawesi maritime history.', href: '/game/coming-soon-1/' },
+      { t: 'Eduplay Arcade', s: 'Coming soon', v: 'Educational mini-games about design logic, colour, and multimedia.', href: '/game/coming-soon-2/' },
+    ],
+    otherTitle: 'Motion, education & creative technology',
+    ebook: 'Free ebook',
+    download: 'View ebook',
+  },
+}[lang];
+
+const specs = [
+  { k: 'Engine', v: 'Godot Engine 4.6.3' },
+  { k: 'Platform', v: 'Android · Google Play' },
+  { k: 'Version', v: 'v0.3.1' },
+  { k: 'Status', v: C.status },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${C.title} — Alfandhy`,
+  url: `${SITE.url}${prefix}/projects/`,
+  inLanguage: lang,
+  about: { '@id': `${SITE.url}/#person` },
+  hasPart: [
+    { '@type': 'VideoGame', name: 'Sandeq Rush', url: `${SITE.url}${prefix}/game/sandeq-rush/`, gamePlatform: 'Android' },
+    ...others.map((o) => ({ '@type': 'CreativeWork', name: o.data.title, genre: categoryLabel(o.data.category) })),
+    ...ebooks.map((b) => ({ '@type': 'Book', name: b.data.title, url: `${SITE.url}/ebook/${b.id}/` })),
+  ],
+};
+---
+
+<BaseLayout lang={lang} title={C.title} description={C.lead} {jsonLd}>
+  <PageHero index="03" label="Build × Ship" title={`Ideas, built and <span class='x'>shipped</span>.`} lead={C.lead} />
+
+  <!-- Featured: Sandeq Rush -->
+  {
+    sandeq && (
+      <section class="py-20 sm:py-28" aria-labelledby="featured">
+        <div class="wrap">
+          <SectionLabel num="01" title={C.featured} as="p" />
+          <article class="card group grid grid-cols-1 overflow-hidden lg:grid-cols-12">
+            <a href={`${prefix}/game/sandeq-rush/`} class="relative block overflow-hidden lg:col-span-7" tabindex="-1" aria-hidden="true">
+              {sandeq.data.cover && (
+                <Image
+                  src={sandeq.data.cover}
+                  alt=""
+                  widths={[640, 960, 1400]}
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  loading="eager"
+                  class="zoom aspect-[16/10] size-full object-cover lg:aspect-auto"
+                />
+              )}
+            </a>
+            <div class="flex flex-col p-6 sm:p-10 lg:col-span-5">
+              <p class="label flex items-center gap-2 text-accent">
+                <span class="dot" />
+                {categoryLabel(sandeq.data.category)}
+              </p>
+              <h2 id="featured" class="h1 mt-4">Sandeq Rush</h2>
+              <p class="mt-4 text-ink-2">{C.sandeqText}</p>
+              <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-rule pt-6">
+                {specs.map((s) => (
+                  <div>
+                    <dt class="label">{s.k}</dt>
+                    <dd class="mt-1 text-sm">{s.v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <ul class="mt-6 flex flex-wrap gap-1.5">
+                {sandeq.data.tools.map((t) => (
+                  <li class="rounded-sm border border-rule px-2 py-0.5 font-mono text-[0.6875rem] text-muted">{t}</li>
+                ))}
+              </ul>
+              <div class="mt-auto pt-8">
+                <a href={`${prefix}/game/sandeq-rush/`} class="btn btn-primary">
+                  {C.open} <span class="btn-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Game lab -->
+  <section class="pb-20 sm:pb-28" aria-labelledby="lab">
+    <div class="wrap">
+      <SectionLabel num="02" title={C.labTitle} as="p">
+        <a href={`${prefix}/game/`} class="label link">/game →</a>
+      </SectionLabel>
+      <h2 id="lab" class="sr-only">{C.labTitle}</h2>
+      <ol class="r border-t border-rule">
+        {
+          C.lab.map((g, i) => (
+            <li class="border-b border-rule">
+              <a href={`${prefix}${g.href}`} class="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-6 sm:grid-cols-[4rem_14rem_1fr_auto]">
+                <span class="font-mono text-xs text-muted">{String(i + 1).padStart(2, '0')}</span>
+                <span class="font-head text-[1.375rem] font-semibold transition-colors group-hover:text-accent">{g.t}</span>
+                <span class="col-span-3 col-start-2 row-start-2 text-[0.9375rem] text-ink-2 sm:col-span-1 sm:col-start-auto sm:row-start-auto">{g.v}</span>
+                <span
+                  class:list={[
+                    'col-start-3 row-start-1 rounded-full border px-3 py-1 font-mono text-[0.6875rem] tracking-[0.06em] whitespace-nowrap uppercase sm:col-start-auto sm:row-start-auto',
+                    g.live ? 'border-accent text-accent' : 'border-rule-2 text-muted',
+                  ]}
+                >
+                  {g.s}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Other projects -->
+  <section aria-labelledby="other">
+    <div class="wrap">
+      <SectionLabel num="03" title={C.otherTitle} as="p" />
+      <h2 id="other" class="sr-only">{C.otherTitle}</h2>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          others.map((o) => (
+            <ProjectCard
+              title={o.data.title}
+              category={categoryLabel(o.data.category)}
+              summary={(isEn && o.data.summaryEn) || o.data.summary}
+              cover={o.data.cover}
+              coverAlt={o.data.coverAlt}
+              tools={o.data.tools}
+              year={o.data.date.getFullYear()}
+              href={o.data.href}
+              links={o.data.links}
+            />
+          ))
+        }
+        {
+          ebooks.map((b) => (
+            <ProjectCard
+              title={b.data.title}
+              category={`Education · ${C.ebook}`}
+              summary={b.data.subtitle ?? b.data.summary}
+              cover={b.data.poster ?? b.data.cover}
+              coverAlt={b.data.coverAlt}
+              tools={[`${b.data.pages} ${isEn ? 'pages' : 'halaman'}`, 'PDF', b.data.language]}
+              year={b.data.date.getFullYear()}
+              href={`/ebook/${b.id}/`}
+              linkLabel={C.download}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

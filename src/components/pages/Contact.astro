@@ -1,0 +1,170 @@
+---
+// Contact (used by /contact and /en/contact).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../PageHero.astro';
+import SectionLabel from '../SectionLabel.astro';
+import SocialIcon from '../SocialIcon.astro';
+import { SITE, CONTACT, SOCIALS, SHOP_LINKS, YOUTUBE_EDU, ADOBE_STOCK } from '../../data/site';
+import { DICT, type Lang } from '../../data/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isEn = lang === 'en';
+const prefix = isEn ? '/en' : '';
+const t = DICT[lang].contact;
+
+const C = {
+  id: {
+    lead: 'Punya proyek, ide kolaborasi, atau undangan workshop? Email adalah cara tercepat menghubungi saya.',
+    emailTitle: 'Email',
+    topicsTitle: 'Terbuka untuk',
+    topics: ['Game edukatif', 'Alur kerja AI untuk desain', 'Kurikulum DKV & multimedia', 'Workshop & pelatihan'],
+    socialTitle: 'Media sosial',
+    roles: {
+      behance: 'Portofolio profesional dan studi kasus proyek.',
+      youtube: 'Tutorial, alur kerja kreatif, dan eksperimen AI.',
+      instagram: 'Identitas visual, proses kreatif, dan karya desain.',
+      linkedin: 'Profil profesional dan jejaring.',
+      threads: 'Catatan singkat dan percakapan.',
+    } as Record<string, string>,
+    eduVideo: 'Video edukasi',
+    eduVideoText: 'Video explainer untuk siswa DKV dan informatika.',
+    storesTitle: 'Toko & aset',
+    location: 'Lokasi',
+  },
+  en: {
+    lead: 'Have a project, a collaboration idea, or a workshop invitation? Email is the fastest way to reach me.',
+    emailTitle: 'Email',
+    topicsTitle: 'Open to',
+    topics: ['Educational games', 'AI workflows for design', 'Design & multimedia curricula', 'Workshops & training'],
+    socialTitle: 'Social media',
+    roles: {
+      behance: 'Professional portfolio and project case studies.',
+      youtube: 'Tutorials, creative workflows, and AI experiments.',
+      instagram: 'Visual identity, creative process, and design showcases.',
+      linkedin: 'Professional profile and network.',
+      threads: 'Short notes and conversations.',
+    } as Record<string, string>,
+    eduVideo: 'Educational videos',
+    eduVideoText: 'Explainer videos for design and computing students.',
+    storesTitle: 'Stores & assets',
+    location: 'Location',
+  },
+}[lang];
+
+const socials = [
+  ...SOCIALS.map((s) => ({ id: s.id as string, label: s.label as string, href: s.href as string, text: C.roles[s.id] })),
+  { id: 'youtube', label: `YouTube — ${C.eduVideo}`, href: YOUTUBE_EDU, text: C.eduVideoText },
+];
+const stores = [...SHOP_LINKS.map((s) => ({ label: s.label as string, href: s.href as string })), { label: 'Adobe Stock', href: ADOBE_STOCK }];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  url: `${SITE.url}${prefix}/contact/`,
+  inLanguage: lang,
+  mainEntity: {
+    '@id': `${SITE.url}/#person`,
+    '@type': 'Person',
+    name: 'Alfandhy',
+    email: `mailto:${CONTACT.email}`,
+    sameAs: SOCIALS.map((s) => s.href),
+  },
+};
+---
+
+<BaseLayout lang={lang} title={t.title === 'Kontak' ? 'Kontak' : 'Contact'} description={C.lead} {jsonLd}>
+  <PageHero index="06" label="Contact" title={`Let's build something <span class='x'>together</span>.`} lead={C.lead} />
+
+  <section class="py-20 sm:py-28">
+    <div class="wrap grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-8">
+      <!-- Email -->
+      <div class="lg:col-span-7">
+        <SectionLabel num="01" title={C.emailTitle} as="p" />
+        <div class="card p-6 sm:p-10">
+          <p class="label flex items-center gap-2"><span class="dot"></span>{t.heading}</p>
+          <div class="mt-6 flex flex-wrap items-center gap-4">
+            <a href={`mailto:${CONTACT.email}`} data-email class="link font-display text-[clamp(1.5rem,4vw,2.75rem)] leading-tight font-semibold tracking-[-0.02em] break-all">
+              {CONTACT.email}
+            </a>
+            <button
+              type="button"
+              data-copy-email
+              data-copied={t.copied}
+              class="rounded-sm border border-rule-2 px-3 py-1.5 font-mono text-xs tracking-[0.08em] text-ink-2 uppercase transition-colors hover:border-accent hover:text-accent"
+            >
+              {t.copy}
+            </button>
+          </div>
+          <a href={`mailto:${CONTACT.email}`} class="btn btn-primary mt-10">
+            {isEn ? 'Send an email' : 'Kirim email'} <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2">
+          <div>
+            <p class="label mb-4">{C.topicsTitle}</p>
+            <ul class="space-y-2">
+              {
+                C.topics.map((x) => (
+                  <li class="flex gap-3">
+                    <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
+                    {x}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div>
+            <p class="label mb-4">{C.location}</p>
+            <p>Polewali Mandar<br /><span class="text-ink-2">{isEn ? 'West Sulawesi, Indonesia' : 'Sulawesi Barat, Indonesia'}</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social -->
+      <div class="lg:col-span-5">
+        <SectionLabel num="02" title={C.socialTitle} as="p" />
+        <ul class="border-t border-rule">
+          {
+            socials.map((s) => (
+              <li class="border-b border-rule">
+                <a href={s.href} target="_blank" rel="me noopener" class="group flex items-center gap-4 py-4">
+                  <span class="flex size-11 shrink-0 items-center justify-center rounded-sm border border-rule-2 text-ink-2 transition-colors group-hover:border-accent group-hover:text-accent">
+                    <SocialIcon id={s.id} class="size-[18px]" />
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block font-head font-semibold transition-colors group-hover:text-accent">{s.label}</span>
+                    <span class="block text-sm text-ink-2">{s.text}</span>
+                  </span>
+                  <span class="font-mono text-ink-2 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="label mt-12 mb-4">{C.storesTitle}</p>
+        <ul class="flex flex-wrap gap-2">
+          {
+            stores.map((s) => (
+              <li>
+                <a href={s.href} target="_blank" rel="noopener" class="inline-flex rounded-sm border border-rule-2 px-3 py-1.5 text-sm text-ink-2 transition-colors hover:border-accent hover:text-accent">
+                  {s.label} ↗
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a href={`${prefix}/products/`} class="inline-flex rounded-sm border border-rule-2 px-3 py-1.5 text-sm text-ink-2 transition-colors hover:border-accent hover:text-accent">
+              Products →
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

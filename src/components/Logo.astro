@@ -1,0 +1,52 @@
+---
+// Brand identity: C × X.
+// C = Creative (a 270° geometric ring, open to the right).
+// X = Technology / exploration — seated in the mouth of the C, where the two meet.
+// Built on a 64-unit grid with 8-unit strokes so it stays legible at 16px.
+//
+// variant="mark"     → C× monogram only
+// variant="full"     → monogram + ALFANDHY wordmark
+// variant="lockup"   → CREATIVE × TECH
+interface Props {
+  variant?: 'mark' | 'full' | 'lockup';
+  class?: string;
+  /** Accessible name; leave empty when the logo sits inside a labelled link. */
+  title?: string;
+}
+
+const { variant = 'full', class: className = '', title } = Astro.props;
+---
+
+{
+  variant === 'lockup' ? (
+    <span class:list={['font-mono text-[0.75rem] font-medium tracking-[0.2em] uppercase', className]}>
+      Creative <span class="x">×</span> Tech
+    </span>
+  ) : (
+    <span class:list={['inline-flex items-center gap-2.5', className]}>
+      <svg
+        viewBox="0 0 64 64"
+        class="logo-mark size-[1.75em] shrink-0"
+        role={title ? 'img' : undefined}
+        aria-label={title}
+        aria-hidden={title ? undefined : 'true'}
+      >
+        <path d="M47.56 16.44 A22 22 0 1 0 47.56 47.56" fill="none" stroke="currentColor" stroke-width="8" />
+        <path d="M44 26 L56 38 M56 26 L44 38" fill="none" stroke="var(--color-accent)" stroke-width="5.5" stroke-linecap="square" />
+      </svg>
+      {variant === 'full' && (
+        <span class="font-head text-[1em] leading-none font-semibold tracking-[0.18em] uppercase">Alfandhy</span>
+      )}
+    </span>
+  )
+}
+
+<style>
+  .logo-mark path:last-child {
+    transform-origin: 50px 32px;
+    transition: transform 0.45s var(--ease-out-soft);
+  }
+  :global(a:hover) .logo-mark path:last-child {
+    transform: rotate(90deg);
+  }
+</style>
