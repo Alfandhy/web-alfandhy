@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>C× mark — mono dark, for light backgrounds</title>
+  <g id="ring" fill="#101318"><path d="M50.385,13.615 A26 26 0 1 0 50.385,50.385 L44.728,44.728 A18 18 0 1 1 44.728,19.272 Z"/></g><g id="x" fill="#101318"><rect x="38.765" y="29.25" width="22.471" height="5.5" transform="rotate(45 50 32)"/><rect x="38.765" y="29.25" width="22.471" height="5.5" transform="rotate(-45 50 32)"/></g>
+</svg>

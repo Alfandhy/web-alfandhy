@@ -30,3 +30,6 @@ _arsip-web-lama/
 SandeqRush-PressKit/
 SandeqRush-PressKit.zip
 
+
+# brand-identity intermediate renders (regenerate with brand-identity/src/boards.mjs)
+brand-identity/build/
