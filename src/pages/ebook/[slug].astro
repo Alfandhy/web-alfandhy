@@ -1,0 +1,176 @@
+---
+// Halaman detail ebook — /ebook/[slug].
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EbookCover from '../../components/EbookCover.astro';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const books = await getCollection('ebook');
+  return books.map((book) => ({ params: { slug: book.id }, props: { book } }));
+}
+
+interface Props {
+  book: CollectionEntry<'ebook'>;
+}
+
+const { book } = Astro.props;
+const d = book.data;
+const { Content } = await render(book);
+
+const others = (await getCollection('ebook'))
+  .filter((b) => b.id !== book.id)
+  .sort((a, b) => Number(b.data.category === d.category) - Number(a.data.category === d.category) || a.data.order - b.data.order)
+  .slice(0, 5);
+
+const url = `${SITE.url}/ebook/${book.id}/`;
+const og = await getImage({ src: d.poster ?? d.cover, width: 1200, format: 'jpg' });
+const year = d.date.getFullYear();
+const shareText = encodeURIComponent(`${d.title} — ebook gratis: ${url}`);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Book',
+  name: d.title,
+  alternativeHeadline: d.subtitle,
+  description: d.summary,
+  url,
+  image: new URL(og.src, SITE.url).href,
+  inLanguage: 'id',
+  bookFormat: 'https://schema.org/EBook',
+  numberOfPages: d.pages,
+  datePublished: d.date.toISOString().slice(0, 10),
+  isAccessibleForFree: true,
+  genre: d.category,
+  audience: d.audience ? { '@type': 'EducationalAudience', educationalRole: 'student', audienceType: d.audience } : undefined,
+  author: { '@id': `${SITE.url}/#person`, '@type': 'Person', name: d.author },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR', availability: 'https://schema.org/InStock', url },
+};
+---
+
+<BaseLayout title={`${d.title} — Ebook Gratis`} description={d.summary} image={og.src} imageAlt={d.coverAlt} type="article" {jsonLd} alternates={false}>
+  <div class="wrap py-10 sm:py-16">
+    <nav aria-label="Breadcrumb" class="font-mono text-xs text-ink-2">
+      <a href="/ebook/" class="hover:text-ink">← Semua ebook</a>
+    </nav>
+
+    <article class="mt-8 grid gap-10 md:grid-cols-[minmax(0,320px)_1fr] md:gap-14 lg:grid-cols-[minmax(0,360px)_1fr]">
+      <!-- Sampul -->
+      <div class="md:sticky md:top-8 md:self-start">
+        <EbookCover
+          src={d.cover}
+          alt={d.coverAlt || `Sampul ${d.title}`}
+          sizes="(min-width: 1024px) 360px, (min-width: 768px) 320px, 70vw"
+          eager
+          class="mx-auto w-[70%] max-w-[360px] shadow-[0_30px_60px_-24px_rgba(0,0,0,0.85)] md:w-full"
+        />
+        <span aria-hidden="true" class="mx-auto block h-2.5 w-[80%] max-w-[400px] border-t border-[#3a3833] bg-paper-2 md:w-[110%] md:-ml-[5%] md:max-w-none" />
+      </div>
+
+      <!-- Info -->
+      <div>
+        <p class="font-mono text-xs text-accent">
+          {d.category}{d.audience && ` · ${d.audience}`}
+        </p>
+        <h1 class="display mt-4 !text-[clamp(2.25rem,4.6vw,4rem)]">{d.title}</h1>
+        {d.subtitle && <p class="mt-3 text-lg text-ink-2">{d.subtitle}</p>}
+
+        {
+          d.stats.length > 0 && (
+            <dl class="mt-8 grid grid-cols-2 gap-px overflow-hidden border border-rule bg-rule sm:grid-cols-4">
+              {d.stats.map((s) => (
+                <div class="bg-paper px-3 py-4 text-center">
+                  <dt class="sr-only">{s.label}</dt>
+                  <dd class="text-2xl font-semibold tracking-[-0.02em]">{s.value}</dd>
+                  <dd class="text-[0.8125rem] text-ink-2">{s.label}</dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={d.downloadUrl}
+            rel="nofollow"
+            class="inline-flex h-12 items-center gap-2 rounded-sm bg-ink px-6 text-[0.9375rem] font-medium text-paper transition-colors hover:bg-accent"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" /></svg>
+            Unduh PDF gratis
+          </a>
+          <a
+            href={`https://wa.me/?text=${shareText}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-12 items-center rounded-sm border border-rule px-5 text-[0.9375rem] text-ink-2 transition-colors hover:border-accent hover:text-ink"
+          >
+            Bagikan ke WhatsApp
+          </a>
+          <button
+            type="button"
+            id="copy-link"
+            data-url={url}
+            class="inline-flex h-12 items-center rounded-sm border border-rule px-5 text-[0.9375rem] text-ink-2 transition-colors hover:border-accent hover:text-ink"
+          >
+            Salin tautan
+          </button>
+        </div>
+
+        <dl class="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 font-mono text-[0.8125rem]">
+          <dt class="text-ink-2">Format</dt><dd>PDF · {d.fileSize}</dd>
+          <dt class="text-ink-2">Halaman</dt><dd>{d.pages}</dd>
+          <dt class="text-ink-2">Bahasa</dt><dd>{d.language}</dd>
+          <dt class="text-ink-2">Penulis</dt><dd>{d.author}</dd>
+          <dt class="text-ink-2">Terbit</dt><dd>{year}</dd>
+        </dl>
+
+        <div class="prose-site mt-10 max-w-[64ch] border-t border-rule pt-8 text-ink-2 [&_em]:text-ink [&_strong]:text-ink">
+          <Content />
+        </div>
+      </div>
+    </article>
+
+    {
+      d.poster && (
+        <section aria-labelledby="pratinjau" class="r mt-20 border-t border-rule pt-4">
+          <h2 id="pratinjau" class="label">Pratinjau isi</h2>
+          <div class="mx-auto mt-8 max-w-3xl overflow-hidden rounded-sm border border-rule">
+            <Image src={d.poster} alt={`Pratinjau halaman dalam ebook ${d.title}`} widths={[480, 768, 1200]} sizes="(min-width: 800px) 768px, 100vw" class="w-full" />
+          </div>
+        </section>
+      )
+    }
+
+    {
+      others.length > 0 && (
+        <section aria-labelledby="lainnya" class="r mt-20 border-t border-rule pt-4">
+          <h2 id="lainnya" class="label">Buku lain yang mungkin kamu suka</h2>
+          <ul class="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
+            {others.map((b) => (
+              <li>
+                <a href={`/ebook/${b.id}/`} class="group block">
+                  <EbookCover src={b.data.cover} alt={b.data.coverAlt || `Sampul ${b.data.title}`} sizes="(min-width: 1024px) 200px, 45vw" class="transition-transform duration-300 group-hover:-translate-y-1.5" />
+                  <p class="mt-3 text-[0.9375rem] font-semibold group-hover:text-accent">{b.data.title}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<script>
+  const btn = document.getElementById('copy-link') as HTMLButtonElement | null;
+  btn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.url!);
+      btn.textContent = 'Tersalin';
+      setTimeout(() => (btn.textContent = 'Salin tautan'), 2000);
+    } catch {
+      window.prompt('Salin tautan ini:', btn.dataset.url);
+    }
+  });
+</script>

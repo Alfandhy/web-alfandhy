@@ -1,0 +1,29 @@
+---
+// Sampul buku tegak dengan punggung buku tipis di kiri — dipakai di rak & halaman detail.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  widths?: number[];
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const { src, alt, widths = [240, 360, 480, 720], sizes, eager = false, class: className = '' } = Astro.props;
+---
+
+<div class:list={['ebook-cover relative aspect-[2/3] overflow-hidden rounded-[2px_6px_6px_2px] bg-paper-2', className]}>
+  <Image
+    {src}
+    {alt}
+    {widths}
+    {sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    class="h-full w-full object-cover"
+  />
+  <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-[7%] bg-gradient-to-r from-black/35 via-black/10 to-transparent"></span>
+</div>

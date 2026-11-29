@@ -15,6 +15,7 @@ export const DICT = {
     nav: [
       { label: 'Karya', href: '/#karya' },
       { label: 'Game', href: '/game/' },
+      { label: 'Ebook', href: '/ebook/' },
       { label: 'Tentang', href: '/about/' },
       { label: 'Kontak', href: '#kontak' },
     ],

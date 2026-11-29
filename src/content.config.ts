@@ -26,4 +26,32 @@ const work = defineCollection({
     }),
 });
 
-export const collections = { work };
+// Ebook gratis — /ebook dan /ebook/[slug]. Slug = nama file .md.
+// Sampul & poster disimpan lokal (CSP hanya mengizinkan gambar 'self'); PDF tetap di Google Drive.
+const ebook = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/ebook' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      subtitle: z.string().optional(),
+      cover: image(), // sampul tegak (±2:3) untuk rak
+      poster: image().optional(), // gambar promo — halaman detail & pratinjau tautan (OG)
+      coverAlt: z.string().default(''),
+      summary: z.string(), // 1–2 kalimat untuk kartu & meta description
+      category: z.string(), // dipakai sebagai filter di rak
+      audience: z.string().optional(), // mis. "SMK Kelas X–XII"
+      pages: z.number(),
+      fileSize: z.string(), // mis. "43 MB"
+      language: z.string().default('Indonesia'),
+      author: z.string().default('Alfandhy, S.T.'),
+      date: z.coerce.date(),
+      // Link unduh langsung. Untuk Google Drive pakai format:
+      // https://drive.usercontent.google.com/download?id=ID_FILE&export=download
+      downloadUrl: z.string().url(),
+      stats: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+      featured: z.boolean().default(false),
+      order: z.number().default(99), // urutan di rak (kecil = depan)
+    }),
+});
+
+export const collections = { work, ebook };

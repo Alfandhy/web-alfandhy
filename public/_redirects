@@ -12,3 +12,7 @@
 # /shop hanya berbahasa Inggris
 /en/shop    /shop   301!
 /en/shop/   /shop   301!
+
+# /ebook hanya berbahasa Indonesia (tombol EN di header mengarah ke /en/ebook)
+/en/ebook    /ebook   301!
+/en/ebook/*  /ebook/:splat   301!
