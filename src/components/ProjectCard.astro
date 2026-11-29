@@ -1,7 +1,7 @@
 ---
 // Interactive project card: cover (or a generated C× placeholder), category,
 // title, summary, tools, and an optional link. Works for /works and /projects.
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
@@ -9,6 +9,8 @@ interface Props {
   category: string;
   summary: string;
   cover?: ImageMetadata;
+  /** Remote cover (e.g. Behance CDN); downloaded and optimised at build. */
+  coverUrl?: string;
   coverAlt?: string;
   tools?: string[];
   year?: string | number;
@@ -27,6 +29,7 @@ const {
   category,
   summary,
   cover,
+  coverUrl,
   coverAlt,
   tools = [],
   year,
@@ -40,6 +43,17 @@ const {
 } = Astro.props;
 const external = href?.startsWith('http');
 const pad = (n: number) => String(n).padStart(2, '0');
+
+// Remote cover: resolve up front so one unreachable image falls back to the placeholder.
+let remote: { src: string; srcset?: string } | undefined;
+if (!cover && coverUrl) {
+  try {
+    const img = await getImage({ src: coverUrl, inferSize: true, widths: [400, 640, 960], format: 'webp' });
+    remote = { src: img.src, srcset: img.srcSet.attribute };
+  } catch {
+    console.warn(`[ProjectCard] cover skipped: ${coverUrl}`);
+  }
+}
 ---
 
 <article class:list={['card group flex flex-col', className]} data-category={filter}>
@@ -52,6 +66,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
           widths={[400, 640, 960]}
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           loading={eager ? 'eager' : 'lazy'}
+          class="zoom size-full object-cover object-top"
+        />
+      ) : remote ? (
+        <img
+          src={remote.src}
+          srcset={remote.srcset}
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          alt={coverAlt || title}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
           class="zoom size-full object-cover object-top"
         />
       ) : (
