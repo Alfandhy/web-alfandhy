@@ -86,7 +86,14 @@ async function reachable(src: string) {
   }
 }
 
-export async function loadTrending(items: TrendingItem[]): Promise<TrendingCard[]> {
+// /shop and /products both need the list: fetch once per build.
+let cache: Promise<TrendingCard[]> | undefined;
+export function loadTrending(items: TrendingItem[]): Promise<TrendingCard[]> {
+  cache ??= fetchTrending(items);
+  return cache;
+}
+
+async function fetchTrending(items: TrendingItem[]): Promise<TrendingCard[]> {
   const key = import.meta.env.ETSY_API_KEY ?? process.env.ETSY_API_KEY;
   return Promise.all(
     items.map(async (it) => {

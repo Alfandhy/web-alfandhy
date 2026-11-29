@@ -1,0 +1,25 @@
+---
+// Not found. Netlify serves dist/404.html for unknown paths.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { NAV } from '../data/site';
+---
+
+<BaseLayout title="404 — Page not found" description="The page you are looking for may have moved or never existed." noindex alternates={false}>
+  <section class="relative overflow-hidden">
+    <div class="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_10%,transparent_70%)]" aria-hidden="true"></div>
+    <div class="wrap relative py-24 sm:py-36">
+      <p class="label mb-6 flex items-center gap-3"><span class="text-accent">404</span><span class="h-px w-8 bg-rule-2"></span>Not found</p>
+      <h1 class="display max-w-[14ch]">This page took a <span class="x">wrong</span> turn.</h1>
+      <p class="lead mt-6 max-w-[52ch]">
+        Halaman yang Anda cari mungkin sudah dipindah atau tidak pernah ada. The page you are looking for may have moved or never existed.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/" class="btn btn-primary">Beranda <span class="btn-arrow" aria-hidden="true">→</span></a>
+        <a href="/en/" class="btn btn-ghost">Home (EN)</a>
+      </div>
+      <ul class="mt-16 flex flex-wrap gap-x-6 gap-y-2 border-t border-rule pt-6 font-mono text-xs tracking-[0.08em] uppercase">
+        {NAV.map((n) => <li><a href={n.href} class="text-ink-2 transition-colors hover:text-accent">{n.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

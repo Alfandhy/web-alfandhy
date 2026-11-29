@@ -1,12 +1,13 @@
 ---
-// Beranda (dipakai oleh / dan /en/).
+// Home (used by / and /en/).
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionLabel from '../SectionLabel.astro';
 import WorkCarousel from '../WorkCarousel.astro';
-import { SITE, SOCIALS, personLd } from '../../data/site';
+import HeroVisual from '../HeroVisual.astro';
 import SocialIcon from '../SocialIcon.astro';
+import { SITE, SOCIALS, personLd } from '../../data/site';
 import { DICT, type Lang } from '../../data/i18n';
 import imgAlfandhy from '../../assets/images/alfandhy.png';
 
@@ -16,26 +17,92 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = DICT[lang];
-const prefix = lang === 'en' ? '/en' : '';
+const isEn = lang === 'en';
+const prefix = isEn ? '/en' : '';
+
+const C = {
+  id: {
+    lead: 'Saya Alfandhy, Creative Enthusiast dan Tech Creative yang menjelajahi desain digital, AI, teknologi, dan inovasi untuk mengubah ide menjadi pengalaman digital yang bermakna.',
+    strip: [
+      { k: 'Base', v: 'Polewali Mandar, Sulawesi Barat' },
+      { k: 'Now', v: 'Membangun Sandeq Rush' },
+      { k: 'Teaching', v: 'SMK Negeri Tapango' },
+    ],
+    dualTitle: 'Dua identitas, satu cara berpikir.',
+    creative: {
+      title: 'Creative Enthusiast',
+      text: 'Rasa ingin tahu visual: bentuk, warna, huruf, dan gerak.',
+      items: ['Graphic Design', 'Vector Illustration', 'Digital Art', 'Visual Communication', 'Typography', 'Motion Graphics'],
+    },
+    tech: {
+      title: 'Tech Creative',
+      text: 'Teknologi sebagai alat untuk membangun dan bereksperimen.',
+      items: ['Artificial Intelligence', 'AI-Assisted Workflows', 'Creative Technology', 'Automation', 'Game Development', 'Digital Products'],
+    },
+    introTitle: 'Guru, desainer, dan pembuat — dari Polewali Mandar.',
+    intro:
+      'Sehari-hari saya mengajar Desain Komunikasi Visual dan Informatika di SMK Negeri Tapango. Di luar kelas saya mendesain, membuat aset visual untuk microstock, dan membangun Sandeq Rush, game balap perahu khas Mandar. Latar belakang informatika dan desain membuat saya selalu berada di persimpangan keduanya.',
+    introCta: 'Kenali saya lebih jauh',
+    exploreTitle: 'Jelajahi',
+    explore: [
+      { title: 'Creative Works', text: 'Desain grafis, ilustrasi, dan aset kreatif.', href: '/works/' },
+      { title: 'Tech & AI', text: 'Eksperimen AI dan alur kerja kreatif.', href: '/tech-ai/' },
+      { title: 'Projects', text: 'Game, motion, dan proyek teknologi kreatif.', href: '/projects/' },
+      { title: 'Digital Products', text: 'Template, aset grafis, dan unduhan.', href: '/products/' },
+      { title: 'Free Ebooks', text: 'Buku visual dan media ajar gratis.', href: '/ebook/', noPrefix: true },
+    ],
+  },
+  en: {
+    lead: "I'm Alfandhy, a Creative Enthusiast and Tech Creative exploring digital design, AI, technology, and innovation to transform ideas into meaningful digital experiences.",
+    strip: [
+      { k: 'Base', v: 'Polewali Mandar, Indonesia' },
+      { k: 'Now', v: 'Building Sandeq Rush' },
+      { k: 'Teaching', v: 'SMK Negeri Tapango' },
+    ],
+    dualTitle: 'Two identities, one way of thinking.',
+    creative: {
+      title: 'Creative Enthusiast',
+      text: 'Visual curiosity: form, colour, type, and motion.',
+      items: ['Graphic Design', 'Vector Illustration', 'Digital Art', 'Visual Communication', 'Typography', 'Motion Graphics'],
+    },
+    tech: {
+      title: 'Tech Creative',
+      text: 'Technology as a tool to build and experiment.',
+      items: ['Artificial Intelligence', 'AI-Assisted Workflows', 'Creative Technology', 'Automation', 'Game Development', 'Digital Products'],
+    },
+    introTitle: 'Teacher, designer, and maker — from Polewali Mandar.',
+    intro:
+      'Day to day I teach visual communication design and computing at SMK Negeri Tapango, a vocational high school. Outside class I design, make visual assets for microstock, and build Sandeq Rush, a racing game about the traditional Mandar sailboat. A background in both informatics and design keeps me working where the two meet.',
+    introCta: 'More about me',
+    exploreTitle: 'Explore',
+    explore: [
+      { title: 'Creative Works', text: 'Graphic design, illustration, and creative assets.', href: '/works/' },
+      { title: 'Tech & AI', text: 'AI experiments and creative workflows.', href: '/tech-ai/' },
+      { title: 'Projects', text: 'Games, motion, and creative technology.', href: '/projects/' },
+      { title: 'Digital Products', text: 'Templates, graphic assets, and downloads.', href: '/products/' },
+      { title: 'Free Ebooks', text: 'Visual books and learning materials (Indonesian).', href: '/ebook/', noPrefix: true },
+    ],
+  },
+}[lang];
 
 const featured = (await getCollection('work', ({ data }) => data.featured)).sort((a, b) => a.data.order - b.data.order);
 
 const slides = featured.map((w) => {
-  const href = w.data.href ?? `/work/${w.id}`;
+  const href = w.data.href ?? `/works/`;
   const external = href.startsWith('http');
   return {
     title: w.data.title,
-    summary: (lang === 'en' && w.data.summaryEn) || w.data.summary,
-    href: external ? href : `${prefix}${href}/`,
+    summary: (isEn && w.data.summaryEn) || w.data.summary,
+    href: external ? href : `${prefix}${href.replace(/\/?$/, '/')}`,
     external,
     tags: w.data.tags,
     cover: w.data.cover,
     coverAlt: w.data.coverAlt,
-    linkLabel: external ? (lang === 'en' ? 'View on Behance' : 'Lihat di Behance') : lang === 'en' ? 'Read more' : 'Selengkapnya',
+    linkLabel: external ? (isEn ? 'View on Behance' : 'Lihat di Behance') : isEn ? 'Read more' : 'Selengkapnya',
   };
 });
 
-const nowDate = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'id-ID', { month: 'long', year: 'numeric' }).format(new Date());
+const nowDate = new Intl.DateTimeFormat(isEn ? 'en-US' : 'id-ID', { month: 'long', year: 'numeric' }).format(new Date());
 
 const jsonLd = [
   personLd(lang),
@@ -43,9 +110,10 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${SITE.url}/#website`,
-    name: 'Alfandhy',
+    name: 'Alfandhy — Creative Enthusiast × Tech Creative',
+    alternateName: 'Alfandhy',
     url: `${SITE.url}/`,
-    inLanguage: lang === 'en' ? 'en' : 'id',
+    inLanguage: isEn ? 'en' : 'id',
     author: { '@id': `${SITE.url}/#person` },
   },
 ];
@@ -53,114 +121,199 @@ const jsonLd = [
 
 <BaseLayout lang={lang} type="profile" jsonLd={jsonLd}>
   <!-- HERO -->
-  <section class="pt-12 pb-20 sm:pt-20 sm:pb-28">
-    <div class="wrap grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end md:gap-8">
-      <div class="md:col-span-7 lg:col-span-8">
-        <p class="label mb-6">{t.hero.eyebrow}</p>
-        <h1 class="display max-w-[16ch]">{t.hero.headline}</h1>
-        <p class="mt-7 max-w-[52ch] text-[1.125rem] text-ink-2">{t.hero.bio}</p>
-        <ul class="mt-6 flex flex-wrap gap-3" aria-label={lang === 'en' ? 'Social media' : 'Media sosial'}>
-          {SOCIALS.map((s) => (
-            <li>
-              <a
-                href={s.href}
-                target="_blank"
-                rel="me noopener"
-                aria-label={s.label}
-                title={s.label}
-                class="flex size-11 items-center justify-center rounded-full border border-rule text-ink-2 transition-colors hover:border-accent hover:text-accent"
-              >
-                <SocialIcon id={s.id} class="size-[18px]" />
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div class="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-[1rem]">
-          <a href="#karya" class="link">{t.hero.ctaWork}</a>
-          <a href={`${prefix}/about/`} class="link text-ink-2">{t.hero.ctaAbout}</a>
+  <section class="relative -mt-[68px] overflow-hidden pt-[68px]">
+    <div class="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_40%,black_20%,transparent_75%)]" aria-hidden="true"></div>
+    <div class="wrap relative grid grid-cols-1 items-center gap-12 pt-12 pb-16 sm:pt-20 lg:grid-cols-12 lg:gap-8 lg:pt-24 lg:pb-24">
+      <div class="lg:col-span-7">
+        <p class="label rise mb-8 flex flex-wrap items-center gap-3">
+          <span class="dot"></span>
+          <span>Creative Enthusiast <span class="x">×</span> Tech Creative</span>
+        </p>
+        <h1 class="display max-w-[14ch]">
+          <span class="rise rise-2">I Create at the</span>
+          <span class="rise rise-3">Intersection of</span>
+          <span class="rise rise-4">Creativity <span class="x font-head">&amp;</span> Technology.</span>
+        </h1>
+        <p class="lead rise rise-4 mt-8 max-w-[54ch]">{C.lead}</p>
+
+        <div class="rise rise-4 mt-10 flex flex-wrap items-center gap-3">
+          <a href={`${prefix}/works/`} class="btn btn-primary">
+            Explore my work <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href={`${prefix}/contact/`} class="btn btn-ghost">Let's connect</a>
         </div>
+
+        <ul class="fade-in mt-10 flex flex-wrap gap-2" aria-label={isEn ? 'Social media' : 'Media sosial'}>
+          {
+            SOCIALS.map((s) => (
+              <li>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="me noopener"
+                  aria-label={s.label}
+                  title={s.label}
+                  class="flex size-10 items-center justify-center rounded-sm border border-rule text-ink-2 transition-colors hover:border-accent hover:text-accent"
+                >
+                  <SocialIcon id={s.id} class="size-[17px]" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
 
-      <div class="max-w-[360px] md:col-span-5 md:max-w-none lg:col-span-4">
+      <div class="fade-in lg:col-span-5">
+        <HeroVisual />
+      </div>
+    </div>
+
+    <!-- Meta strip -->
+    <div class="relative border-y border-rule bg-paper/60">
+      <dl class="wrap grid grid-cols-2 divide-rule sm:grid-cols-4 sm:divide-x">
+        <div class="col-span-2 py-4 sm:col-span-1 sm:pr-6">
+          <dt class="sr-only">Tagline</dt>
+          <dd class="font-head text-[0.9375rem] font-semibold tracking-[0.12em] uppercase">
+            Think<span class="x">.</span> Design<span class="x">.</span> Innovate<span class="x">.</span>
+          </dd>
+        </div>
+        {
+          C.strip.map((s) => (
+            <div class="py-4 sm:px-6">
+              <dt class="label">{s.k}</dt>
+              <dd class="mt-1 text-sm text-ink-2">{s.v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- DUAL IDENTITY -->
+  <section class="py-20 sm:py-28" aria-labelledby="dual">
+    <div class="wrap">
+      <SectionLabel num="01" title="Identity" as="p" />
+      <h2 id="dual" class="h2 r max-w-[20ch]">{C.dualTitle}</h2>
+
+      <div class="r mt-12 grid grid-cols-1 items-stretch gap-4 md:grid-cols-[1fr_auto_1fr]">
+        {
+          [
+            { k: 'C', d: C.creative },
+            { k: 'X', d: C.tech },
+          ].map(({ k, d }, i) => (
+            <>
+              {i === 1 && (
+                <div class="flex items-center justify-center py-2 md:px-4" aria-hidden="true">
+                  <span class="font-display text-5xl leading-none text-accent">×</span>
+                </div>
+              )}
+              <div class="card p-6 sm:p-8">
+                <div class="flex items-start justify-between gap-6">
+                  <div>
+                    <p class="label">{k === 'C' ? 'C — Creative' : 'X — Technology'}</p>
+                    <h3 class="h3 mt-3 text-[1.75rem]">{d.title}</h3>
+                    <p class="mt-2 text-ink-2">{d.text}</p>
+                  </div>
+                  <span class="font-display text-6xl leading-none font-semibold text-rule-2">{k}</span>
+                </div>
+                <ul class="mt-8 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+                  {d.items.map((item) => (
+                    <li class="flex items-center gap-3 border-t border-rule py-2.5 text-[0.9375rem]">
+                      <span class="size-1 rounded-full bg-muted" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </>
+          ))
+        }
+      </div>
+
+      <p class="r mt-12 max-w-[40ch] font-head text-[clamp(1.25rem,2.2vw,1.75rem)] leading-snug tracking-[-0.01em] text-ink-2">
+        “Creativity is the <span class="text-ink">mindset</span>. Technology is the <span class="text-ink">tool</span>. Innovation is the <span class="text-accent">result</span>.”
+      </p>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section id="karya" class="scroll-mt-24 pb-20 sm:pb-28">
+    <div class="wrap">
+      <SectionLabel num="02" title={t.work.title}>
+        <a href={`${prefix}/works/`} class="label link">{isEn ? 'All works' : 'Semua karya'} →</a>
+      </SectionLabel>
+      <WorkCarousel slides={slides} lang={lang} />
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="border-y border-rule bg-paper-2 py-20 sm:py-28" aria-labelledby="intro">
+    <div class="wrap grid grid-cols-1 gap-12 md:grid-cols-12 md:items-center md:gap-8">
+      <div class="r relative max-w-[340px] md:col-span-5 md:max-w-none lg:col-span-4">
         <Image
           src={imgAlfandhy}
           alt={t.hero.altPhoto}
-          widths={[360, 560, 832]}
-          sizes="(min-width: 768px) 34vw, 360px"
-          loading="eager"
-          fetchpriority="high"
-          class="aspect-[4/5] w-full rounded-sm object-cover grayscale-[15%]"
+          widths={[340, 520, 760]}
+          sizes="(min-width: 768px) 34vw, 340px"
+          loading="lazy"
+          class="aspect-[4/5] w-full rounded-sm object-cover grayscale-[25%]"
         />
+        <span class="absolute -right-2 -bottom-2 size-6 border-r border-b border-accent" aria-hidden="true"></span>
+        <span class="absolute -top-2 -left-2 size-6 border-t border-l border-accent" aria-hidden="true"></span>
+        <p class="label mt-4">Alfandhy, S.T. — Polewali Mandar</p>
+      </div>
+      <div class="r md:col-span-7 md:col-start-6 lg:col-span-7 lg:col-start-6">
+        <p class="label mb-6 flex items-center gap-3"><span class="text-accent">03</span>{isEn ? 'Introduction' : 'Perkenalan'}</p>
+        <h2 id="intro" class="h2 max-w-[22ch]">{C.introTitle}</h2>
+        <p class="mt-6 max-w-[60ch] text-ink-2">{C.intro}</p>
+        <a href={`${prefix}/about/`} class="btn btn-ghost mt-8">
+          {C.introCta} <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- KARYA -->
-  <section id="karya" class="scroll-mt-6 pb-20 sm:pb-28">
+  <!-- EXPLORE HUB -->
+  <section class="py-20 sm:py-28" aria-labelledby="explore">
     <div class="wrap">
-      <SectionLabel title={t.work.title}>
-        <a href={`${prefix}/game/`} class="label link">{t.work.gameLink}</a>
-      </SectionLabel>
-
-      <WorkCarousel slides={slides} lang={lang} />
-
-      <h3 class="label mt-14 mb-2">{t.work.more}</h3>
-      <ul class="r border-t border-rule">
+      <SectionLabel num="04" title={C.exploreTitle} as="p" />
+      <h2 id="explore" class="sr-only">{C.exploreTitle}</h2>
+      <ol class="r border-t border-rule">
         {
-          t.work.others.map((o) => {
-            const external = o.href.startsWith('http');
-            return (
-              <li class="border-b border-rule">
-                <a
-                  href={o.href}
-                  {...(external ? { target: '_blank', rel: 'noopener' } : {})}
-                  class="group grid grid-cols-1 gap-1 py-5 sm:grid-cols-12 sm:gap-6"
-                >
-                  <span class="text-[1.25rem] font-medium transition-colors group-hover:text-accent sm:col-span-4">{o.title}</span>
-                  <span class="text-ink-2 sm:col-span-6">{o.text}</span>
-                  <span class="text-sm text-ink-2 sm:col-span-2 sm:text-right">
-                    {o.meta}
-                    {external ? ' ↗' : ''}
-                  </span>
-                </a>
-              </li>
-            );
-          })
+          C.explore.map((e, i) => (
+            <li class="border-b border-rule">
+              <a
+                href={e.noPrefix ? e.href : `${prefix}${e.href}`}
+                class="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-6 sm:grid-cols-[4rem_1fr_1fr_auto] sm:py-8"
+              >
+                <span class="font-mono text-xs text-muted transition-colors group-hover:text-accent">{String(i + 1).padStart(2, '0')}</span>
+                <span class="font-display text-[clamp(1.5rem,3.4vw,2.75rem)] leading-none font-semibold tracking-[-0.03em] transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:translate-x-2">
+                  {e.title}
+                </span>
+                <span class="hidden text-ink-2 sm:block">{e.text}</span>
+                <span class="flex size-10 items-center justify-center rounded-full border border-rule-2 text-ink-2 transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            </li>
+          ))
         }
-      </ul>
+      </ol>
     </div>
   </section>
 
-  <!-- PENDEKATAN -->
-  <section id="pendekatan" class="pb-20 sm:pb-28">
-    <div class="wrap">
-      <SectionLabel title={t.approach.title} />
-      <div class="r grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
-        <ul class="text-ink-2 md:col-span-4">
-          {t.approach.items.map((item) => <li class="border-b border-rule py-3 text-[1.0625rem]">{item}</li>)}
-        </ul>
-        <div class="space-y-5 text-[clamp(1.25rem,2vw,1.625rem)] leading-[1.45] tracking-[-0.01em] md:col-span-7 md:col-start-6">
-          <p>
-            {t.approach.quote1}<span class="text-accent">{t.approach.quote1Emp}</span>{t.approach.quote1Post}
-          </p>
-          <p class="text-ink-2">{t.approach.quote2}</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SEKARANG -->
+  <!-- NOW -->
   <section id="sekarang">
     <div class="wrap">
-      <SectionLabel title={t.now.title}>
-        <span class="label">{nowDate}</span>
+      <SectionLabel num="05" title={t.now.title}>
+        <span class="label flex items-center gap-2"><span class="dot"></span>{nowDate}</span>
       </SectionLabel>
-      <dl class="r grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-8">
+      <dl class="r grid grid-cols-1 gap-4 md:grid-cols-3">
         {
           t.now.items.map((n) => (
-            <div>
-              <dt class="label mb-2">{n.label}</dt>
-              <dd class="max-w-[32ch]">{n.text}</dd>
+            <div class="card p-6">
+              <dt class="label mb-3">{n.label}</dt>
+              <dd class="font-head text-[1.125rem] leading-snug">{n.text}</dd>
             </div>
           ))
         }

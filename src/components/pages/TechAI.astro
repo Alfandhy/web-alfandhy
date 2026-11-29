@@ -1,0 +1,267 @@
+---
+// Tech & AI (used by /tech-ai and /en/tech-ai).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../PageHero.astro';
+import SectionLabel from '../SectionLabel.astro';
+import { SITE } from '../../data/site';
+import { DICT, type Lang } from '../../data/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isEn = lang === 'en';
+const prefix = isEn ? '/en' : '';
+const a = DICT[lang].approach;
+
+const C = {
+  id: {
+    title: 'Tech & AI',
+    lead: 'Bagaimana saya memakai AI, perangkat lunak, dan otomasi untuk memecahkan masalah kreatif — dari aset game sampai media ajar.',
+    areasTitle: 'Area eksplorasi',
+    areas: [
+      { k: 'AI Experiments', v: 'Mencoba model gambar, video, dan bahasa untuk melihat apa yang benar-benar berguna dalam produksi.' },
+      { k: 'AI-Assisted Design', v: 'AI untuk eksplorasi awal; keputusan desain, penyuntingan, dan finishing tetap di tangan saya.' },
+      { k: 'Creative Workflows', v: 'Menyusun alur kerja yang bisa diulang: riset, produksi, kurasi, unggah, dan metadata.' },
+      { k: 'Software Exploration', v: 'Godot untuk game, Adobe untuk desain dan motion, Astro untuk web.' },
+      { k: 'Automation', v: 'Membiarkan mesin mengerjakan bagian yang berulang supaya waktu habis untuk ide.' },
+      { k: 'Digital Innovation', v: 'Membawa budaya lokal Mandar dan materi kelas ke dalam format digital yang baru.' },
+    ],
+    workflowTitle: 'Alur kerja',
+    workflowHead: 'AI mempercepat eksplorasi. Tangan saya yang menyelesaikan.',
+    workflow: [
+      { k: 'Brief', v: 'Mulai dari masalah dan audiens yang jelas.' },
+      { k: 'Explore', v: 'AI dipakai untuk menghasilkan banyak arah dengan cepat.' },
+      { k: 'Select', v: 'Memilih dan mengkurasi arah yang paling kuat.' },
+      { k: 'Craft', v: 'Menyunting, menggambar ulang, dan merapikan dengan tangan.' },
+      { k: 'Ship', v: 'Merilis ke Google Play, Adobe Stock, Behance, atau kelas.' },
+    ],
+    casesTitle: 'Eksperimen & penerapan',
+    cases: [
+      {
+        k: 'Sandeq Rush',
+        tag: 'Game · AI asset pipeline',
+        v: 'Banyak aset visual game ini dimulai dengan AI, lalu saya sunting dan rapikan sendiri sebelum masuk ke Godot.',
+        tools: ['Godot', 'Claude', 'Higgsfield'],
+        href: '/game/sandeq-rush/',
+      },
+      {
+        k: 'RGB vs CMYK',
+        tag: 'Education · Explainer video',
+        v: 'Video explainer bergaya kartun kolase untuk siswa DKV, diproduksi dengan alur kerja berbantuan AI.',
+        tools: ['Claude', 'MiniMax'],
+      },
+      {
+        k: 'SMEGTA MEDIA',
+        tag: 'Motion · Microstock',
+        v: 'Siswa belajar alur kerja nyata membuat motion loop dan aset visual untuk Adobe Stock.',
+        tools: ['Adobe After Effects', 'Adobe Firefly'],
+      },
+      {
+        k: 'alfandhy.my.id',
+        tag: 'Web · Automation',
+        v: 'Website ini bisa mengambil judul dan thumbnail produk dari Gumroad dan Etsy (lewat API) secara otomatis saat build, lalu mengoptimasi gambarnya.',
+        tools: ['Astro', 'Tailwind CSS', 'Etsy API'],
+      },
+    ],
+    toolkitTitle: 'Toolkit',
+    teachTitle: 'Di kelas',
+    teach: 'Hal yang sama saya ajarkan kepada siswa: memakai AI dengan sadar sebagai alat, bukan pengganti proses berpikir.',
+  },
+  en: {
+    title: 'Tech & AI',
+    lead: 'How I use AI, software, and automation to solve creative problems — from game assets to classroom materials.',
+    areasTitle: 'Areas of exploration',
+    areas: [
+      { k: 'AI Experiments', v: 'Testing image, video, and language models to see what is genuinely useful in production.' },
+      { k: 'AI-Assisted Design', v: 'AI for early exploration; design decisions, editing, and finishing stay in my hands.' },
+      { k: 'Creative Workflows', v: 'Building repeatable workflows: research, production, curation, upload, and metadata.' },
+      { k: 'Software Exploration', v: 'Godot for games, Adobe for design and motion, Astro for the web.' },
+      { k: 'Automation', v: 'Letting machines handle the repetitive parts so time goes to ideas.' },
+      { k: 'Digital Innovation', v: 'Bringing Mandar culture and classroom material into new digital formats.' },
+    ],
+    workflowTitle: 'Workflow',
+    workflowHead: 'AI speeds up exploration. My hands finish the work.',
+    workflow: [
+      { k: 'Brief', v: 'Start from a clear problem and audience.' },
+      { k: 'Explore', v: 'Use AI to generate many directions quickly.' },
+      { k: 'Select', v: 'Choose and curate the strongest direction.' },
+      { k: 'Craft', v: 'Edit, redraw, and refine by hand.' },
+      { k: 'Ship', v: 'Release to Google Play, Adobe Stock, Behance, or the classroom.' },
+    ],
+    casesTitle: 'Experiments & applications',
+    cases: [
+      {
+        k: 'Sandeq Rush',
+        tag: 'Game · AI asset pipeline',
+        v: "Many of the game's visual assets started with AI, then I edited and finished them by hand before they went into Godot.",
+        tools: ['Godot', 'Claude', 'Higgsfield'],
+        href: '/game/sandeq-rush/',
+      },
+      {
+        k: 'RGB vs CMYK',
+        tag: 'Education · Explainer video',
+        v: 'A collage-cartoon explainer for design students, produced with an AI-assisted workflow.',
+        tools: ['Claude', 'MiniMax'],
+      },
+      {
+        k: 'SMEGTA MEDIA',
+        tag: 'Motion · Microstock',
+        v: 'Students learn a real workflow producing motion loops and visual assets for Adobe Stock.',
+        tools: ['Adobe After Effects', 'Adobe Firefly'],
+      },
+      {
+        k: 'alfandhy.my.id',
+        tag: 'Web · Automation',
+        v: 'This website can pull product titles and thumbnails from Gumroad and Etsy (via API) automatically at build time, then optimises the images.',
+        tools: ['Astro', 'Tailwind CSS', 'Etsy API'],
+      },
+    ],
+    toolkitTitle: 'Toolkit',
+    teachTitle: 'In the classroom',
+    teach: 'I teach students the same thing: use AI deliberately, as a tool — not as a replacement for thinking.',
+  },
+}[lang];
+
+const toolkit = [
+  { g: 'AI', items: ['Claude', 'MiniMax', 'Higgsfield', 'Adobe Firefly'] },
+  { g: 'Design & Motion', items: ['Adobe Photoshop', 'Adobe Illustrator', 'Adobe After Effects'] },
+  { g: 'Build', items: ['Godot Engine', 'Astro', 'Tailwind CSS'] },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `${C.title} — Alfandhy`,
+  url: `${SITE.url}${prefix}/tech-ai/`,
+  inLanguage: lang,
+  about: ['Artificial Intelligence', 'Creative Technology', 'Automation'],
+  author: { '@id': `${SITE.url}/#person` },
+};
+---
+
+<BaseLayout lang={lang} title={C.title} description={C.lead} {jsonLd}>
+  <PageHero index="02" label="Tech Creative" title={`Technology is the <span class='x'>tool</span>.`} lead={C.lead}>
+    <div class="card p-6">
+      <p class="label mb-4">{a.title}</p>
+      <p class="font-head text-[1.125rem] leading-snug">
+        {a.quote1}<span class="text-accent">{a.quote1Emp}</span>{a.quote1Post}
+      </p>
+    </div>
+  </PageHero>
+
+  <!-- Areas -->
+  <section class="py-20 sm:py-28" aria-labelledby="areas">
+    <div class="wrap">
+      <SectionLabel num="01" title={C.areasTitle} as="p" />
+      <h2 id="areas" class="sr-only">{C.areasTitle}</h2>
+      <ul class="r grid grid-cols-1 gap-px overflow-hidden rounded-sm border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
+        {
+          C.areas.map((ar, i) => (
+            <li class="group bg-paper p-6 transition-colors hover:bg-paper-2 sm:p-8">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-muted">{String(i + 1).padStart(2, '0')}</span>
+                <span class="font-mono text-xs text-rule-2 transition-colors group-hover:text-accent" aria-hidden="true">×</span>
+              </div>
+              <h3 class="h3 mt-6">{ar.k}</h3>
+              <p class="mt-2 text-[0.9375rem] text-ink-2">{ar.v}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section class="border-y border-rule bg-paper-2 py-20 sm:py-28" aria-labelledby="workflow">
+    <div class="wrap">
+      <SectionLabel num="02" title={C.workflowTitle} as="p" />
+      <h2 id="workflow" class="h2 max-w-[22ch]">{C.workflowHead}</h2>
+      <ol class="r relative mt-14 grid grid-cols-1 gap-8 md:grid-cols-5 md:gap-4">
+        <span class="absolute top-[11px] right-0 left-0 hidden h-px bg-rule-2 md:block" aria-hidden="true"></span>
+        {
+          C.workflow.map((w, i) => (
+            <li class="relative">
+              <span
+                class:list={[
+                  'relative flex size-6 items-center justify-center rounded-full border bg-paper-2 font-mono text-[0.625rem]',
+                  i === 1 || i === 3 ? 'border-accent text-accent' : 'border-rule-2 text-ink-2',
+                ]}
+              >
+                {i + 1}
+              </span>
+              <h3 class="mt-5 font-head text-[1.25rem] font-semibold">{w.k}</h3>
+              <p class="mt-1 text-[0.9375rem] text-ink-2">{w.v}</p>
+              {i === 1 && <p class="label mt-3 text-accent">AI</p>}
+              {i === 3 && <p class="label mt-3 text-accent">{isEn ? 'Human' : 'Manusia'}</p>}
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-14 max-w-[62ch] text-ink-2">{a.quote2}</p>
+    </div>
+  </section>
+
+  <!-- Cases -->
+  <section class="py-20 sm:py-28" aria-labelledby="cases">
+    <div class="wrap">
+      <SectionLabel num="03" title={C.casesTitle} as="p" />
+      <h2 id="cases" class="sr-only">{C.casesTitle}</h2>
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {
+          C.cases.map((c) => (
+            <article class="card r group flex flex-col p-6 sm:p-8">
+              <p class="label text-accent">{c.tag}</p>
+              <h3 class="h3 mt-3 text-[1.625rem]">
+                {c.href ? (
+                  <a href={`${prefix}${c.href}`} class="after:absolute after:inset-0">
+                    {c.k}
+                  </a>
+                ) : (
+                  c.k
+                )}
+              </h3>
+              <p class="mt-3 text-ink-2">{c.v}</p>
+              <ul class="mt-6 flex flex-wrap gap-1.5">
+                {c.tools.map((t) => (
+                  <li class="rounded-sm border border-rule px-2 py-0.5 font-mono text-[0.6875rem] text-muted">{t}</li>
+                ))}
+              </ul>
+              {c.href && <span class="mt-6 font-mono text-xs tracking-[0.06em] uppercase transition-colors group-hover:text-accent">{isEn ? 'Open project' : 'Buka proyek'} →</span>}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Toolkit + teaching -->
+  <section aria-labelledby="toolkit">
+    <div class="wrap grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-7">
+        <SectionLabel num="04" title={C.toolkitTitle} as="p" />
+        <h2 id="toolkit" class="sr-only">{C.toolkitTitle}</h2>
+        <dl class="border-t border-rule">
+          {
+            toolkit.map((tk) => (
+              <div class="grid grid-cols-1 gap-3 border-b border-rule py-5 sm:grid-cols-[11rem_1fr]">
+                <dt class="label pt-1.5">{tk.g}</dt>
+                <dd class="flex flex-wrap gap-2">
+                  {tk.items.map((i) => (
+                    <span class="rounded-sm border border-rule-2 px-3 py-1.5 text-sm">{i}</span>
+                  ))}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <div class="lg:col-span-4 lg:col-start-9">
+        <SectionLabel num="05" title={C.teachTitle} as="p" />
+        <p class="font-head text-[1.25rem] leading-snug">{C.teach}</p>
+        <a href={`${prefix}/projects/`} class="btn btn-ghost btn-sm mt-8">Projects <span class="btn-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

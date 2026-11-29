@@ -6,10 +6,27 @@ export const SITE = {
   url: 'https://alfandhy.my.id',
   location: 'Polewali Mandar, Sulawesi Barat',
   ogImage: '/og-default.png',
-  themeColor: '#0f0f0e',
+  themeColor: '#101318',
+  brand: 'Creative Enthusiast × Tech Creative',
+  tagline: 'Think. Design. Innovate.',
+  taglineAlt: 'Where Creativity Meets Technology.',
+  statement: 'Think Creatively. Build Digitally. Create Value.',
+  philosophy: 'Creativity is the mindset. Technology is the tool. Innovation is the result.',
 };
 
+// NAVIGASI UTAMA — label berbahasa Inggris di kedua bahasa; `href` tanpa awalan /en.
+export const NAV = [
+  { label: 'Works', href: '/works/' },
+  { label: 'Tech & AI', href: '/tech-ai/' },
+  { label: 'Projects', href: '/projects/', match: ['/game/'] },
+  { label: 'Products', href: '/products/', match: ['/ebook/', '/shop/'] },
+  { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
+] as const;
+
 // TAUTAN MEDIA SOSIAL AKTIF
+// Peran tiap platform (dipakai di /contact). TikTok belum ditambahkan karena URL-nya
+// belum ada di proyek — tambahkan { id: 'tiktok', label: 'TikTok', href: '...' } bila sudah ada.
 export const SOCIALS = [
   { id: 'behance', label: 'Behance', href: 'https://www.behance.net/alfandhydesign' },
   { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@alfandhyyy' },
@@ -17,6 +34,12 @@ export const SOCIALS = [
   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/alfandhy-243623155/' },
   { id: 'threads', label: 'Threads', href: 'https://www.threads.com/@alfandhyyy' },
 ] as const;
+
+// Kanal YouTube kedua (video edukasi untuk siswa) — dari konten lama beranda.
+export const YOUTUBE_EDU = 'https://www.youtube.com/channel/UCzfh3TtnMPkUMM8nbxsgZbw';
+
+// Portofolio aset visual & motion di Adobe Stock (Alfandhy Studio).
+export const ADOBE_STOCK = 'https://stock.adobe.com/id/contributor/210268087/Alva';
 
 export const CONTACT = {
   email: 'halo@alfandhy.my.id',
@@ -32,7 +55,8 @@ export const personLd = (lang: 'id' | 'en') => ({
   url: `${SITE.url}/`,
   image: `${SITE.url}/alfandhy-portrait.jpg`,
   email: `mailto:${CONTACT.email}`,
-  jobTitle: lang === 'en' ? 'Teacher, Designer & Game Developer' : 'Guru, Desainer & Pengembang Game',
+  jobTitle: lang === 'en' ? 'Creative Enthusiast & Tech Creative — Teacher, Designer & Game Developer' : 'Creative Enthusiast & Tech Creative — Guru, Desainer & Pengembang Game',
+  description: SITE.philosophy,
   worksFor: { '@type': 'EducationalOrganization', name: 'SMK Negeri Tapango' },
   address: {
     '@type': 'PostalAddress',
@@ -40,7 +64,7 @@ export const personLd = (lang: 'id' | 'en') => ({
     addressRegion: lang === 'en' ? 'West Sulawesi' : 'Sulawesi Barat',
     addressCountry: 'ID',
   },
-  knowsAbout: ['Artificial Intelligence', 'Prompt Engineering', 'Desain Komunikasi Visual', 'Graphic Design', 'Game Development', 'Godot Engine'],
+  knowsAbout: ['Artificial Intelligence', 'Creative Technology', 'Prompt Engineering', 'Desain Komunikasi Visual', 'Graphic Design', 'Motion Graphics', 'Game Development', 'Godot Engine'],
   sameAs: SOCIALS.map((s) => s.href),
 });
 

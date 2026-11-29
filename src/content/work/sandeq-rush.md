@@ -1,6 +1,7 @@
 ---
 title: Sandeq Rush
-category: ai
+category: game
+kind: project
 date: 2026-10-01
 tools: [Godot, Claude, Higgsfield]
 featured: true

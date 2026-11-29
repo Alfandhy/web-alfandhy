@@ -9,7 +9,22 @@ const work = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      category: z.enum(['design', 'stock', 'ai']),
+      // Creative Works: graphic-design · vector-illustration · digital-art · branding-typography · creative-assets
+      // Projects: game · motion · education · creative-tech
+      category: z.enum([
+        'graphic-design',
+        'vector-illustration',
+        'digital-art',
+        'branding-typography',
+        'creative-assets',
+        'game',
+        'motion',
+        'education',
+        'creative-tech',
+      ]),
+      // 'work' → /works, 'project' → /projects
+      kind: z.enum(['work', 'project']).default('work'),
+      links: z.array(z.object({ label: z.string(), href: z.string() })).default([]), // tautan tambahan (toko, dll.)
       cover: image().optional(), // kosongkan sampai gambar asli tersedia
       coverAlt: z.string().default(''),
       date: z.coerce.date(),

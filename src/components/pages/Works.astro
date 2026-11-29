@@ -1,0 +1,212 @@
+---
+// Creative Works (used by /works and /en/works).
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../PageHero.astro';
+import ProjectCard from '../ProjectCard.astro';
+import SectionLabel from '../SectionLabel.astro';
+import SocialIcon from '../SocialIcon.astro';
+import { SITE, SOCIALS, ADOBE_STOCK } from '../../data/site';
+import { WORK_CATEGORIES, categoryLabel } from '../../data/catalog';
+import type { Lang } from '../../data/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isEn = lang === 'en';
+const prefix = isEn ? '/en' : '';
+
+const works = (await getCollection('work', ({ data }) => data.kind === 'work')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime() || a.data.order - b.data.order,
+);
+const count = (id: string) => works.filter((w) => w.data.category === id).length;
+const behance = SOCIALS.find((s) => s.id === 'behance')!;
+
+const C = {
+  id: {
+    title: 'Creative Works',
+    lead: 'Karya visual pilihan: desain grafis, ilustrasi, seni digital, branding, dan aset kreatif. Studi kasus lengkap ada di Behance.',
+    all: 'Semua',
+    empty: 'Belum ada karya di kategori ini di website. Lihat portofolio lengkap di Behance.',
+    view: 'Lihat di Behance',
+    moreTitle: 'Portofolio lengkap',
+    more: [
+      { label: 'Behance', text: 'Studi kasus desain grafis dan komunikasi visual.', href: behance.href, icon: 'behance' },
+      { label: 'Adobe Stock', text: 'Motion loop, ilustrasi, dan aset visual (Alfandhy Studio).', href: ADOBE_STOCK, icon: 'web' },
+    ],
+    filterLabel: 'Filter kategori',
+  },
+  en: {
+    title: 'Creative Works',
+    lead: 'Selected visual work: graphic design, illustration, digital art, branding, and creative assets. Full case studies live on Behance.',
+    all: 'All',
+    empty: 'No work in this category on the site yet. See the full portfolio on Behance.',
+    view: 'View on Behance',
+    moreTitle: 'Full portfolio',
+    more: [
+      { label: 'Behance', text: 'Graphic design and visual communication case studies.', href: behance.href, icon: 'behance' },
+      { label: 'Adobe Stock', text: 'Motion loops, illustrations, and visual assets (Alfandhy Studio).', href: ADOBE_STOCK, icon: 'web' },
+    ],
+    filterLabel: 'Filter by category',
+  },
+}[lang];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${C.title} — Alfandhy`,
+  url: `${SITE.url}${prefix}/works/`,
+  inLanguage: lang,
+  about: { '@id': `${SITE.url}/#person` },
+  hasPart: works.map((w) => ({
+    '@type': 'CreativeWork',
+    name: w.data.title,
+    genre: categoryLabel(w.data.category),
+    dateCreated: w.data.date.toISOString().slice(0, 10),
+    ...(w.data.href ? { url: w.data.href } : {}),
+  })),
+};
+---
+
+<BaseLayout lang={lang} title={C.title} description={C.lead} {jsonLd}>
+  <PageHero index="01" label="Creative Enthusiast" title={`Creative <span class='x'>Works</span>`} lead={C.lead}>
+    <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-rule bg-rule">
+      {
+        WORK_CATEGORIES.map((c) => (
+          <div class="bg-paper p-3">
+            <dt class="font-mono text-[0.6875rem] text-muted">{c.label}</dt>
+            <dd class="mt-0.5 font-head text-lg font-semibold">{String(count(c.id)).padStart(2, '0')}</dd>
+          </div>
+        ))
+      }
+      <div class="bg-paper p-3">
+        <dt class="font-mono text-[0.6875rem] text-muted">Total</dt>
+        <dd class="mt-0.5 font-head text-lg font-semibold text-accent">{String(works.length).padStart(2, '0')}</dd>
+      </div>
+    </dl>
+  </PageHero>
+
+  <section class="py-16 sm:py-20" data-filter-root>
+    <div class="wrap">
+      <h2 class="sr-only">{C.title}</h2>
+      <div class="mb-10 flex flex-wrap gap-2" role="group" aria-label={C.filterLabel}>
+        <button type="button" data-filter="all" aria-pressed="true" class="filter-chip">{C.all}</button>
+        {
+          WORK_CATEGORIES.map((c) => (
+            <button type="button" data-filter={c.id} aria-pressed="false" class="filter-chip" title={c.desc[lang]}>
+              {c.label}
+              <span class="text-muted">{count(c.id)}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" data-filter-grid>
+        {
+          works.map((w, i) => (
+            <ProjectCard
+              title={w.data.title}
+              category={categoryLabel(w.data.category)}
+              summary={(isEn && w.data.summaryEn) || w.data.summary}
+              cover={w.data.cover}
+              coverAlt={w.data.coverAlt}
+              tools={w.data.tools}
+              year={w.data.date.getFullYear()}
+              href={w.data.href}
+              linkLabel={w.data.href?.includes('behance') ? C.view : isEn ? 'Open' : 'Buka'}
+              links={w.data.links}
+              index={i + 1}
+              filter={w.data.category}
+              eager={i < 3}
+            />
+          ))
+        }
+      </div>
+
+      <div data-filter-empty hidden class="card p-8 text-center">
+        <p class="text-ink-2">{C.empty}</p>
+        <a href={behance.href} target="_blank" rel="noopener" class="btn btn-ghost btn-sm mt-5">Behance ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-4">
+    <div class="wrap">
+      <SectionLabel num="02" title={C.moreTitle} />
+      <ul class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {
+          C.more.map((m) => (
+            <li>
+              <a href={m.href} target="_blank" rel="noopener" class="card group flex items-center gap-5 p-6">
+                <span class="flex size-12 shrink-0 items-center justify-center rounded-sm border border-rule-2 text-ink-2 transition-colors group-hover:border-accent group-hover:text-accent">
+                  <SocialIcon id={m.icon} class="size-5" />
+                </span>
+                <span class="flex-1">
+                  <span class="block font-head text-lg font-semibold">{m.label}</span>
+                  <span class="block text-[0.9375rem] text-ink-2">{m.text}</span>
+                </span>
+                <span class="font-mono text-ink-2 transition-colors group-hover:text-accent" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.5rem;
+    padding-inline: 1rem;
+    border: 1px solid var(--color-rule-2);
+    border-radius: 999px;
+    font-family: var(--font-head);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-ink-2);
+    transition:
+      color 0.2s,
+      border-color 0.2s,
+      background-color 0.2s;
+  }
+  .filter-chip:hover {
+    color: var(--color-ink);
+    border-color: var(--color-ink-2);
+  }
+  .filter-chip[aria-pressed='true'] {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  .filter-chip[aria-pressed='true'] span {
+    color: inherit;
+    opacity: 0.6;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-filter-root]').forEach((root) => {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const items = [...root.querySelectorAll<HTMLElement>('[data-filter-grid] > [data-category]')];
+    const empty = root.querySelector<HTMLElement>('[data-filter-empty]');
+    buttons.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        let shown = 0;
+        items.forEach((el) => {
+          const on = f === 'all' || el.dataset.category === f;
+          el.hidden = !on;
+          if (on) shown++;
+        });
+        if (empty) empty.hidden = shown > 0;
+      }),
+    );
+  });
+</script>
