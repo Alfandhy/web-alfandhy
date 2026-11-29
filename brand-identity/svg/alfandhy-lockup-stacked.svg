@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="230" viewBox="0 0 320 230">
+  <title>ALFANDHY — stacked lockup</title>
+  <g id="mark" transform="translate(112 0) scale(1.5)"><g id="ring" fill="#F4F5F2"><path d="M50.385,13.615 A26 26 0 1 0 50.385,50.385 L44.728,44.728 A18 18 0 1 1 44.728,19.272 Z"/></g><g id="x" fill="#A6F078"><rect x="38.765" y="29.25" width="22.471" height="5.5" transform="rotate(45 50 32)"/><rect x="38.765" y="29.25" width="22.471" height="5.5" transform="rotate(-45 50 32)"/></g></g>
+  <text id="wordmark" x="160" y="170" text-anchor="middle" font-family="'Space Grotesk', 'Bahnschrift', sans-serif" font-size="36" font-weight="600" letter-spacing="6.5" fill="#F4F5F2">ALFANDHY</text>
+  <text id="descriptor" x="160" y="214" text-anchor="middle" font-family="'IBM Plex Mono', 'Consolas', monospace" font-size="13" font-weight="500" letter-spacing="2.6" fill="#AEB4BE">CREATIVE <tspan fill="#A6F078">×</tspan> TECH</text>
+</svg>
