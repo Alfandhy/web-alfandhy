@@ -26,6 +26,7 @@ const work = defineCollection({
       kind: z.enum(['work', 'project']).default('work'),
       links: z.array(z.object({ label: z.string(), href: z.string() })).default([]), // tautan tambahan (toko, dll.)
       cover: image().optional(), // kosongkan sampai gambar asli tersedia
+      coverUrl: z.string().url().optional(), // sampul remote (mis. Behance CDN), diunduh & dioptimasi saat build
       coverAlt: z.string().default(''),
       date: z.coerce.date(),
       tools: z.array(z.string()).default([]),
