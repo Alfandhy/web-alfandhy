@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <path fill="#F4F5F2" d="M921.84,158.16 A540 540 0 1 0 921.84,921.84 L869.51,869.51 A466 466 0 1 1 869.51,210.49 Z"/>
+  <rect x="924.23" y="515" width="123.54" height="50" fill="#101318" transform="rotate(45 986 540)"/><rect x="924.23" y="515" width="123.54" height="50" fill="#101318" transform="rotate(-45 986 540)"/><rect x="929.23" y="520" width="113.54" height="40" fill="#A6F078" transform="rotate(45 986 540)"/><rect x="929.23" y="520" width="113.54" height="40" fill="#A6F078" transform="rotate(-45 986 540)"/></svg>

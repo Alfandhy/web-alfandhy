@@ -48,3 +48,25 @@ node social-media-kit/src/build.mjs
 ```
 
 Cover highlight dan lockup butuh koneksi internet, karena font Space Grotesk diambil dari Google Fonts. File perantara ada di `build/` dan tidak masuk git.
+
+## Frame foto profil C× — `profile-frames/`
+
+PNG transparan 1080 × 1080. Bagian tengahnya bening, jadi foto kamu terlihat dari bawah frame. Semua elemen ada di dalam lingkaran, sehingga tidak terpotong saat platform membuat avatar bulat.
+
+| File | Gaya |
+|---|---|
+| `frame-a-ring.png` | Cincin C putih mengelilingi foto, × lime di bukaan kanan. Paling "logo". |
+| `frame-b-signal-band.png` | Pita Midnight penuh dengan teks "ALFANDHY × CREATIVE ENTHUSIAST × TECH CREATIVE × THINK. DESIGN. INNOVATE." |
+| `frame-c-lime-arc.png` | Lengkung lime "CREATIVE × TECH" di kiri bawah + badge C× di kanan bawah. Paling ringan. |
+
+`preview.jpg` menunjukkan ketiganya dengan foto dari website.
+
+**Cara pakai (Canva / Photoshop / Photopea):** buat kanvas 1080 × 1080. Taruh foto kamu di layer bawah, lalu frame PNG di layer atas. Atur posisi wajah di tengah, ekspor sebagai PNG atau JPG, kemudian upload sebagai foto profil.
+
+**Otomatis:** jalankan perintah di bawah. Hasilnya `profile-frames/<nama-foto>-a-ring.png` dan seterusnya, foto langsung dipotong persegi dengan wajah di tengah.
+
+```
+node social-media-kit/src/frames.mjs path/ke/foto.jpg
+```
+
+File `.svg` di folder yang sama bisa diedit warnanya di Illustrator/Affinity. Teksnya masih berupa teks, jadi pasang font IBM Plex Mono dan Space Grotesk dulu.
