@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="64" viewBox="0 0 470 64">
+  <title>ALFANDHY STUDIO — horizontal lockup</title>
+  <g id="mark"><path id="s" fill="#101318" d="M40.607,10.393 A15 15 0 1 0 30,36 L30,28 A7 7 0 1 1 34.95,16.05 Z M30,28 A15 15 0 1 1 19.393,53.607 L25.05,47.95 A7 7 0 1 0 30,36 Z"/><g id="x" fill="#101318"><rect x="35.904" y="18.5" width="14.192" height="5" transform="rotate(45 43 21)"/><rect x="35.904" y="18.5" width="14.192" height="5" transform="rotate(-45 43 21)"/></g></g>
+  <text id="wordmark" x="72" y="34" font-family="'Space Grotesk', 'Bahnschrift', sans-serif" font-weight="600" font-size="27" letter-spacing="4.3" fill="#101318">ALFANDHY</text>
+  <text id="descriptor" x="73" y="55" font-family="'IBM Plex Mono', 'Consolas', monospace" font-weight="500" font-size="12.8" letter-spacing="7.9" fill="#5d6570">STUDIO</text>
+</svg>

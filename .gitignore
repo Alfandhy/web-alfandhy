@@ -33,3 +33,9 @@ SandeqRush-PressKit.zip
 
 # brand-identity intermediate renders (regenerate with brand-identity/src/boards.mjs)
 brand-identity/build/
+
+# social-media-kit intermediate renders (regenerate with social-media-kit/src/build.mjs)
+social-media-kit/build/
+
+# alfandhy-studio intermediate renders
+alfandhy-studio/build/

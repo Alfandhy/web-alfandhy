@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3000" height="2250" viewBox="0 0 3000 2250">
+  <title>Alfandhy Studio — product thumbnail template (4:3)</title>
+  <rect id="background" width="3000" height="2250" fill="#F4F5F2"/>
+  <rect id="artwork" x="1260" y="150" width="1590" height="1950" rx="24" fill="#E9EBE6"/>
+  <text id="artwork-hint" x="2055" y="1140" text-anchor="middle" font-family="'IBM Plex Mono', 'Consolas', monospace" font-weight="500" font-size="44" letter-spacing="8" fill="#5d6570">PLACE PRODUCT ART HERE</text>
+  <g id="brand" transform="translate(150 150) scale(2)"><path id="s" fill="#101318" d="M40.607,10.393 A15 15 0 1 0 30,36 L30,28 A7 7 0 1 1 34.95,16.05 Z M30,28 A15 15 0 1 1 19.393,53.607 L25.05,47.95 A7 7 0 1 0 30,36 Z"/><g id="x" fill="#101318"><rect x="35.904" y="18.5" width="14.192" height="5" transform="rotate(45 43 21)"/><rect x="35.904" y="18.5" width="14.192" height="5" transform="rotate(-45 43 21)"/></g></g>
+  <text id="brand-name" x="300" y="228" font-family="'IBM Plex Mono', 'Consolas', monospace" font-weight="500" font-size="40" letter-spacing="10" fill="#5d6570">ALFANDHY STUDIO</text>
+  <text id="title" font-family="'Sora', 'Segoe UI', sans-serif" font-weight="700" font-size="168" letter-spacing="-5" fill="#101318"><tspan x="150" y="1060">Product</tspan><tspan x="150" y="1240">Title</tspan></text>
+  <text id="subtitle" x="150" y="1400" font-family="'IBM Plex Mono', 'Consolas', monospace" font-weight="500" font-size="48" letter-spacing="8" fill="#3b4350">SUBTITLE · 00 ITEMS</text>
+  <rect id="badge-bg" x="150" y="1860" width="560" height="110" rx="10" fill="#A6F078"/>
+  <text id="badge" x="430" y="1932" text-anchor="middle" font-family="'IBM Plex Mono', 'Consolas', monospace" font-weight="500" font-size="44" letter-spacing="6" fill="#101318">FORMAT · FORMAT</text>
+</svg>
